@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio to Text Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 Audio to Text Converter</h1>
+        <p class="subtitle">Record your voice and convert it to editable text</p>
+        
+        <div class="controls">
+            <button id="startButton" class="btn btn-start">
+                <span class="icon">▶</span>
+                Start Recording
+            </button>
+            <div id="recordingControls" class="recording-controls" style="display: none;">
+                <button id="discardButton" class="btn btn-discard" title="Discard Recording">
+                    <span class="icon">✕</span>
+                    Discard
+                </button>
+                <button id="pauseButton" class="btn btn-pause" title="Pause Recording">
+                    <span class="icon">⏸</span>
+                    Pause
+                </button>
+                <button id="finishButton" class="btn btn-finish" title="Finish Recording">
+                    <span class="icon">✓</span>
+                    Finish
+                </button>
+            </div>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="text-container">
+            <label for="textOutput">Transcribed Text (Editable):</label>
+            <textarea id="textOutput" placeholder="Your transcribed text will appear here... You can edit it after recording stops."></textarea>
+        </div>
+
+        <div class="info">
+            <p>💡 <strong>Tip:</strong> Click "Start Recording" to begin. Use Discard to cancel, Pause to pause, or Finish to stop and save. You can edit the text in the text area below.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
