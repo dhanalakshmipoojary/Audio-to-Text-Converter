@@ -5,6 +5,9 @@ const pauseButton = document.getElementById('pauseButton');
 const finishButton = document.getElementById('finishButton');
 const textOutput = document.getElementById('textOutput');
 const statusDiv = document.getElementById('status');
+const recordingIndicator = document.getElementById('recordingIndicator');
+const copyButton = document.getElementById('copyButton');
+const clearButton = document.getElementById('clearButton');
 
 // Check if browser supports speech recognition
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -99,6 +102,7 @@ if (!SpeechRecognition) {
         isRecording = true;
         isPaused = false;
         showRecordingControls();
+        showRecordingIndicator();
     };
 
     // Event handler for when speech recognition ends
@@ -123,6 +127,7 @@ if (!SpeechRecognition) {
                 // If restart fails, stop recording
                 isRecording = false;
                 showStartButton();
+                hideRecordingIndicator();
                 statusDiv.textContent = '✅ Recording stopped.';
                 statusDiv.className = 'status stopped';
             }
@@ -155,6 +160,7 @@ if (!SpeechRecognition) {
         sessionFinalTranscript = '';
         textOutput.value = '';
         showStartButton();
+        hideRecordingIndicator();
         statusDiv.textContent = '❌ Recording discarded.';
         statusDiv.className = 'status stopped';
     });
@@ -174,6 +180,7 @@ if (!SpeechRecognition) {
                 pauseButton.innerHTML = '<span class="icon">⏸</span> Pause';
                 statusDiv.textContent = '🎙️ Recording resumed. Speak now...';
                 statusDiv.className = 'status listening';
+                showRecordingIndicator();
             } catch (error) {
                 console.error('Error resuming recognition:', error);
             }
@@ -189,6 +196,7 @@ if (!SpeechRecognition) {
             pauseButton.innerHTML = '<span class="icon">▶</span> Resume';
             statusDiv.textContent = '⏸️ Recording paused. Click Resume to continue.';
             statusDiv.className = 'status warning';
+            hideRecordingIndicator();
             
             // Update textarea to show only final transcript (no interim)
             textOutput.value = finalTranscript.trim();
@@ -211,8 +219,63 @@ if (!SpeechRecognition) {
         textOutput.value = finalTranscript.trim();
         
         showStartButton();
+        hideRecordingIndicator();
         statusDiv.textContent = '✅ Recording finished. You can now edit the text.';
         statusDiv.className = 'status stopped';
+    });
+
+    // Copy button click event listener
+    copyButton.addEventListener('click', () => {
+        const textToCopy = textOutput.value.trim();
+        if (textToCopy) {
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                // Show temporary feedback
+                const originalText = copyButton.innerHTML;
+                copyButton.innerHTML = '<span class="icon">✓</span> Copied!';
+                copyButton.style.background = 'linear-gradient(135deg, #66bb6a 0%, #43a047 100%)';
+                setTimeout(() => {
+                    copyButton.innerHTML = originalText;
+                    copyButton.style.background = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text:', err);
+                // Fallback for older browsers
+                textOutput.select();
+                document.execCommand('copy');
+                alert('Text copied to clipboard!');
+            });
+        } else {
+            statusDiv.textContent = '⚠️ No text to copy.';
+            statusDiv.className = 'status warning';
+            setTimeout(() => {
+                statusDiv.textContent = '';
+                statusDiv.className = 'status';
+            }, 2000);
+        }
+    });
+
+    // Clear button click event listener
+    clearButton.addEventListener('click', () => {
+        if (textOutput.value.trim()) {
+            if (confirm('Are you sure you want to clear all text?')) {
+                textOutput.value = '';
+                finalTranscript = '';
+                sessionFinalTranscript = '';
+                statusDiv.textContent = '🗑️ Text cleared.';
+                statusDiv.className = 'status stopped';
+                setTimeout(() => {
+                    statusDiv.textContent = '';
+                    statusDiv.className = 'status';
+                }, 2000);
+            }
+        } else {
+            statusDiv.textContent = '⚠️ Text area is already empty.';
+            statusDiv.className = 'status warning';
+            setTimeout(() => {
+                statusDiv.textContent = '';
+                statusDiv.className = 'status';
+            }, 2000);
+        }
     });
 
     // Function to show start button and hide recording controls
@@ -227,5 +290,15 @@ if (!SpeechRecognition) {
         recordingControls.style.display = 'flex';
         pauseButton.innerHTML = '<span class="icon">⏸</span> Pause';
         isPaused = false;
+    }
+
+    // Function to show recording indicator
+    function showRecordingIndicator() {
+        recordingIndicator.style.display = 'flex';
+    }
+
+    // Function to hide recording indicator
+    function hideRecordingIndicator() {
+        recordingIndicator.style.display = 'none';
     }
 }

@@ -34,8 +34,32 @@
 
         <div class="status" id="status"></div>
 
+        <div class="recording-indicator" id="recordingIndicator" style="display: none;">
+            <div class="recording-visual">
+                <div class="sound-waves">
+                    <span class="wave wave1"></span>
+                    <span class="wave wave2"></span>
+                    <span class="wave wave3"></span>
+                    <span class="wave wave4"></span>
+                </div>             
+            </div>
+            <span class="recording-text">Recording...</span>
+        </div>
+
         <div class="text-container">
-            <label for="textOutput">Transcribed Text (Editable):</label>
+            <div class="text-header">
+                <label for="textOutput">Transcribed Text (Editable):</label>
+                <div class="text-actions">
+                    <button id="copyButton" class="btn-action" title="Copy Text">
+                        <span class="icon">📋</span>
+                        Copy
+                    </button>
+                    <button id="clearButton" class="btn-action" title="Clear Text">
+                        <span class="icon">🗑️</span>
+                        Clear
+                    </button>
+                </div>
+            </div>
             <textarea id="textOutput" placeholder="Your transcribed text will appear here... You can edit it after recording stops."></textarea>
         </div>
 
